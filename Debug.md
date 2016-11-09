@@ -1,17 +1,28 @@
 ## StopWatcher
-        private static void InvokeWithStopWatcher(Action action, string id = null)
+    public class InvokeContext : IDisposable
+    {
+        private Stopwatch _stopWatch;
+        private string _name;
+
+        public static InvokeContext StartNew(string name)
         {
-            Stopwatch stopWatch = new Stopwatch();
-            stopWatch.Start();
-            action();
-            stopWatch.Stop();
-            TimeSpan ts = stopWatch.Elapsed;
+            return new InvokeContext(name);
+        }
+
+        public InvokeContext(string name)
+        {
+            _stopWatch = Stopwatch.StartNew();
+            _name = name;
+        }
+
+        public void Dispose()
+        {
+            _stopWatch.Stop();
+            TimeSpan ts = _stopWatch.Elapsed;
             string elapsedTime = String.Format("{0:00}:{1:00}:{2:00}.{3:000}",
                 ts.Hours, ts.Minutes, ts.Seconds,
                 ts.Milliseconds);
-            if (!string.IsNullOrEmpty(id))
-            {
-                Console.WriteLine("id:" + id);
-            }
-            Console.WriteLine(elapsedTime);
+            
+            Console.WriteLine("[{0}]:{1}", _name, elapsedTime);
         }
+    }
