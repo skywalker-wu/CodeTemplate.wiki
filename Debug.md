@@ -1,4 +1,4 @@
-# StopWatcher
+## StopWatcher
         private static void InvokeWithStopWatcher(Action action, string id = null)
         {
             Stopwatch stopWatch = new Stopwatch();
