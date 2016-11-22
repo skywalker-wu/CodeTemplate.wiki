@@ -1,4 +1,4 @@
-* IO
+# IO
     using (SemaphoreSlim slim = new SemaphoreSlim(0, 30))
     {
         Task[] tasks = new Task[30];
@@ -12,5 +12,5 @@
         Task.WaitAll(tasks);
     }}
 
-* Compute
+# Compute
     Parallel.For(1, 30, new ParallelOptions() {MaxDegreeOfParallelism = 30}, (_) => Task.Delay(TimeSpan.FromSeconds(1)).Wait());
